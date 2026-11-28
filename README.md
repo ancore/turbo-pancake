@@ -21,11 +21,9 @@ Everything stays on your phone. There is no account, no server and no tracking.
 All data is kept on the device. The app has no accounts and sends nothing anywhere. The app has no Google libraries. Photos are read on the phone and are not stored or uploaded. Backups are files you create and keep yourself.
 If Android's own device backup is switched on, Android may include the app's data in your Google backup.
 
-## Install (APK)
+## Install
 
-1. Download the `.apk` from the release you were sent. To check that it arrived unchanged, put the `.sha256` file next to it and run `shasum -a 256 -c turbo-pancake-1.0.0.apk.sha256` (Mac or Linux).
-2. On the phone, allow installing apps from that source when Android asks.
-3. Open the file and install it. Updates install over the old version if they come from the same maker.
+Turbo Pancake is meant to be installed from [F-Droid](https://f-droid.org). F-Droid builds the app from this source code and signs it. The app is not listed there yet; until it is, build it yourself (see below).
 
 ## Develop
 
