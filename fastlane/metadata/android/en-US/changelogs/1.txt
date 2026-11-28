@@ -1,0 +1,1 @@
+First release. Split shared expenses with friends. Receipts and Swiss QR-bills are read on the phone with free software. No account, no tracking, no internet access.

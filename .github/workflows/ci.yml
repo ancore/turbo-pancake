@@ -1,0 +1,49 @@
+name: CI
+
+# Runs only when started by hand: GitHub > Actions > CI > Run workflow.
+# It does not run on pushes or pull requests. Tick "android" to include the (slower) Android debug build.
+on:
+  workflow_dispatch:
+    inputs:
+      android:
+        description: Also build the Android debug app (slower)
+        type: boolean
+        default: false
+
+jobs:
+  web:
+    name: Type check, tests and web build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+
+  android:
+    name: Android debug build
+    runs-on: ubuntu-latest
+    needs: web
+    if: ${{ inputs.android }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync android
+      - uses: gradle/actions/setup-gradle@v4
+      # catches Gradle problems (plugin build files, Kotlin versions) before they reach a phone
+      - run: ./gradlew assembleDebug
+        working-directory: android

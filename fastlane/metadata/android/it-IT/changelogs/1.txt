@@ -1,0 +1,1 @@
+Prima versione. Dividi le spese con gli amici. Scontrini e fatture QR svizzere si leggono sul telefono con software libero. Nessun account, nessun tracciamento, nessun accesso a internet.

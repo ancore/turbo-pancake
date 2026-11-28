@@ -1,0 +1,12 @@
+Die Rechnung teilen, Stück für Stück.
+
+Turbo Pancake führt Buch über gemeinsame Ausgaben unter Freunden: Mittagessen, Taxis, Tickets, alles. Alles bleibt auf deinem Telefon. Es gibt kein Konto, keinen Server und kein Tracking, und die App benutzt keine Google-Dienste.
+
+• Gruppen von Freunden, jede mit eigener Währung (standardmässig CHF). Eine Gruppe abschliessen, wenn alles beglichen ist, später archivieren.
+• Ausgaben mit Datum, Uhrzeit, Ort und wer bezahlt hat. Gleich aufteilen, nach Prozent (auf einem ziehbaren Spinnennetz) oder nach genauen Beträgen, dazu feste Extras für eine Person.
+• Wer wem etwas schuldet, mit möglichst wenigen Zahlungen.
+• Eine Ausgabe aus dem Foto eines Belegs oder einer Schweizer QR-Rechnung ausfüllen. Gelesen wird auf dem Telefon mit freier Software. Text aus einer Scanner-App kann mit Turbo Pancake geteilt oder eingefügt werden.
+• Eine Gruppe als kurze Zusammenfassung, Textbericht oder gestaltete Webseite teilen.
+• Alles in einer Datei sichern und auf einem anderen Telefon wiederherstellen.
+• Deutsch, Französisch, Italienisch, Rätoromanisch und Englisch, mit Schweizer Zahlen- und Datumsformaten.
+• Sieben Farbthemen, ein Linkshänder-Modus und ein paar Pfannkuchen-Witze.

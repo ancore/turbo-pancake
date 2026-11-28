@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="A happy pancake stack with syrup, butter and hearts">
+  <!-- plate -->
+  <ellipse cx="100" cy="172" rx="86" ry="14" fill="#E9D8BC"/>
+  <ellipse cx="100" cy="168" rx="86" ry="14" fill="#FFF6E5"/>
+
+  <!-- chubby layers (darker rim underneath each) -->
+  <rect x="30" y="137" width="140" height="34" rx="17" fill="#C98424"/>
+  <rect x="30" y="132" width="140" height="34" rx="17" fill="#E8A33D"/>
+  <rect x="35" y="111" width="130" height="34" rx="17" fill="#C98424"/>
+  <rect x="35" y="106" width="130" height="34" rx="17" fill="#F4BE5E"/>
+  <rect x="40" y="81" width="120" height="44" rx="22" fill="#C98424"/>
+  <rect x="40" y="76" width="120" height="44" rx="22" fill="#E8A33D"/>
+
+  <!-- syrup -->
+  <path d="M40 97 Q40 76 100 76 Q160 76 160 97 Q160 103 153 102 L153 116 Q153 122 147 122 Q141 122 141 116 L141 103 Q132 106 122 102 Q111 106 100 102 Q89 106 78 102 Q70 106 63 102 L63 108 Q63 114 57 114 Q51 114 51 108 L51 102 Q40 104 40 97Z" fill="#9C4A1A"/>
+  <path d="M58 87 Q70 81 86 80" fill="none" stroke="#C9742F" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- face -->
+  <circle cx="85" cy="110" r="3.6" fill="#3B2314"/>
+  <circle cx="115" cy="110" r="3.6" fill="#3B2314"/>
+  <path d="M93 114 Q100 121 107 114" fill="none" stroke="#3B2314" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="74" cy="116" rx="5.5" ry="3.4" fill="#D6455D" opacity=".5"/>
+  <ellipse cx="126" cy="116" rx="5.5" ry="3.4" fill="#D6455D" opacity=".5"/>
+
+  <!-- butter -->
+  <rect x="82" y="63" width="36" height="22" rx="6" fill="#F2C94C"/>
+  <rect x="82" y="60" width="36" height="22" rx="6" fill="#FFE08A"/>
+
+  <!-- hearts: shared with friends -->
+  <path id="h" d="M0 4 C-11 -4 -9 -13 -3 -13 C-1 -13 0 -11 0 -10 C0 -11 1 -13 3 -13 C9 -13 11 -4 0 4Z" fill="#D6455D" transform="translate(158 52)"/>
+  <use href="#h" transform="translate(-100 -9) scale(.7) translate(100 9) translate(-44 24)" opacity=".75"/>
+
+  <!-- the metal hand: an arm from the side of the stack, and a hand throwing the horns -->
+  <g id="horns">
+    <path d="M158 121 Q169 121 175 106" fill="none" stroke="#C98424" stroke-width="11" stroke-linecap="round"/>
+    <path d="M158 119 Q169 119 175 104" fill="none" stroke="#E8A33D" stroke-width="9" stroke-linecap="round"/>
+    <g transform="translate(176 93) rotate(-8) scale(1.2)" stroke="#C98424" stroke-width="1.3" stroke-linejoin="round">
+      <!-- index finger and little finger up, spread like horns -->
+      <rect x="-13" y="-27" width="8.5" height="27" rx="4.25" fill="#F4BE5E" transform="rotate(-9 -8.75 -1)"/>
+      <rect x="4.5" y="-23" width="8.5" height="23" rx="4.25" fill="#F4BE5E" transform="rotate(11 8.75 -1)"/>
+      <!-- palm -->
+      <rect x="-13" y="-8" width="26" height="25" rx="9" fill="#F4BE5E"/>
+      <!-- the two folded fingers, held down by the thumb -->
+      <path d="M-4.5 -8 v9 a4.5 4.5 0 0 0 9 0 v-9" fill="#E8A33D"/>
+      <rect x="-12" y="4" width="17" height="8" rx="4" transform="rotate(-14 -3 8)" fill="#F4BE5E"/>
+    </g>
+  </g>
+</svg>

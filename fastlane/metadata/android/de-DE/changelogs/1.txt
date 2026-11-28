@@ -1,0 +1,1 @@
+Erste Version. Gemeinsame Ausgaben mit Freunden teilen. Belege und Schweizer QR-Rechnungen werden auf dem Telefon mit freier Software gelesen. Kein Konto, kein Tracking, kein Internetzugriff.

@@ -1,0 +1,1 @@
+Première version. Partage les dépenses avec tes amis. Tickets et QR-factures suisses sont lus sur le téléphone avec des logiciels libres. Pas de compte, pas de pistage, pas d’accès à internet.

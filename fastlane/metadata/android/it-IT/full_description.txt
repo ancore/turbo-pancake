@@ -1,0 +1,12 @@
+Dividere il conto, una fetta alla volta.
+
+Turbo Pancake tiene il conto delle spese condivise tra amici: pranzi, taxi, biglietti, tutto. Tutto resta sul tuo telefono. Non ci sono account, server né tracciamento, e l’app non usa servizi Google.
+
+• Gruppi di amici, ognuno con la sua valuta (CHF per impostazione predefinita). Chiudi un gruppo quando è tutto saldato, archivialo più tardi.
+• Spese con data, ora, luogo e chi ha pagato. Dividi in parti uguali, in percentuale (su una ragnatela trascinabile) o in importi esatti, più extra fissi per una persona.
+• Chi deve quanto a chi, con il minor numero possibile di pagamenti.
+• Compila una spesa dalla foto di uno scontrino o di una fattura QR svizzera. La lettura avviene sul telefono con software libero. Il testo di un’app di scansione può essere condiviso con Turbo Pancake o incollato.
+• Condividi un gruppo come breve riepilogo, rapporto di testo o pagina web curata.
+• Salva tutto in un file e ripristinalo su un altro telefono.
+• Tedesco, francese, italiano, romancio e inglese, con i formati svizzeri di numeri e date.
+• Sette temi di colore, una modalità per mancini e qualche battuta sulle frittelle.

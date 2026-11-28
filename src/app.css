@@ -1,0 +1,298 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * Copyright (C) 2026 Andreas Cordsen */
+:root {
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font: 17px/1.5 var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Themes. Every colour in the app comes from these variables:
+ *   --bg / --surface   page and card background
+ *   --primary          buttons and highlights, --on-primary the text on them
+ *   --accent           headings and links, --text normal text
+ *   --danger           destructive actions and errors, --highlight focus rings
+ * Syrup & Butter is the default. "Automatic" picks it or Chocolate Night from the phone's setting.
+ */
+:root,
+:root[data-theme='syrup'] {
+  color-scheme: light;
+  --bg: #fff6e5;
+  --surface: #ffe08a;
+  --primary: #e8a33d;
+  --on-primary: #3b2314;
+  --accent: #9c4a1a;
+  --text: #3b2314;
+  --danger: #b72a42;
+  --highlight: #d6455d;
+  --shadow: 0 6px 14px -4px rgba(59, 35, 20, 0.25);
+}
+
+:root[data-theme='blueberry'] {
+  color-scheme: light;
+  --bg: #f4f6ff;
+  --surface: #dce3fa;
+  --primary: #4a5ba8;
+  --on-primary: #ffffff;
+  --accent: #2f3b7a;
+  --text: #1e2347;
+  --danger: #b72a42;
+  --highlight: #e8a33d;
+  --shadow: 0 6px 14px -4px rgba(30, 35, 71, 0.25);
+}
+
+:root[data-theme='matcha'] {
+  color-scheme: light;
+  --bg: #f3f8ec;
+  --surface: #ddebc8;
+  --primary: #7fa650;
+  --on-primary: #1f2f1a;
+  --accent: #3f6b2f;
+  --text: #1f2f1a;
+  --danger: #b72a42;
+  --highlight: #e8a33d;
+  --shadow: 0 6px 14px -4px rgba(31, 47, 26, 0.25);
+}
+
+:root[data-theme='strawberry'] {
+  color-scheme: light;
+  --bg: #fff5f6;
+  --surface: #ffd9de;
+  --primary: #e85d75;
+  --on-primary: #3a1620;
+  --accent: #a02a45;
+  --text: #3a1620;
+  --danger: #b3261e;
+  --highlight: #e8a33d;
+  --shadow: 0 6px 14px -4px rgba(58, 22, 32, 0.25);
+}
+
+:root[data-theme='night'] {
+  color-scheme: dark;
+  --bg: #1f1410;
+  --surface: #3b2314;
+  --primary: #f0b24e;
+  --on-primary: #3b2314;
+  --accent: #f7c873;
+  --text: #fff6e5;
+  --danger: #ff8a9b;
+  --highlight: #d6455d;
+  --shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.5);
+}
+
+:root[data-theme='snow'] {
+  /* snowy mountains: snow white, ice, glacier blue, a little alpenglow gold for focus */
+  color-scheme: light;
+  --bg: #f3f8fc;
+  --surface: #dce9f5;
+  --primary: #2f6fa6;
+  --on-primary: #ffffff;
+  --accent: #1f4e79;
+  --text: #14283c;
+  --danger: #b3261e;
+  --highlight: #e8a33d;
+  --shadow: 0 6px 14px -4px rgba(20, 40, 60, 0.25);
+}
+
+:root[data-theme='alpine'] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f2f2f2;
+  --primary: #d52b1e;
+  --on-primary: #ffffff;
+  --accent: #8a1a12;
+  --text: #1a1a1a;
+  --danger: #a01810;
+  --highlight: #1a1a1a;
+  --shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  /* keep content clear of the Android status/navigation bars */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: var(--accent);
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--on-primary);
+  background: var(--primary);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.7rem 1.6rem;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+button:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* shared UI pieces */
+.page {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 6rem;
+}
+.page section {
+  margin-bottom: 1.75rem;
+}
+.page h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  color: var(--accent);
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+input[type='text'],
+input[type='date'],
+input:not([type]),
+select {
+  font: inherit;
+  width: 100%;
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 0.6rem 0.8rem;
+}
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+.row {
+  display: flex;
+  gap: 0.5rem;
+}
+.row input {
+  flex: 1;
+  min-width: 0;
+}
+ul.cards {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 0.5rem;
+}
+ul.cards li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 0.5rem 0.5rem 0.5rem 0.9rem;
+}
+ul.cards li form {
+  flex: 1 1 100%;
+}
+.hint {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+.error {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+  color: var(--danger);
+  font-weight: 600;
+}
+button.ghost {
+  background: transparent;
+  box-shadow: none;
+  color: var(--accent);
+  padding: 0.5rem 0.75rem;
+}
+button.danger {
+  color: var(--danger);
+}
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem 1rem;
+  text-align: center;
+  opacity: 0.9;
+}
+
+/* small pill buttons, e.g. the scan actions */
+.scanrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+.chip {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.85rem;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: none;
+}
+.chip:disabled {
+  opacity: 0.5;
+}
+
+/* The watermark would double the pancake of an empty state ("Nothing on the plate yet"). */
+body:has(.empty) .watermark {
+  opacity: 0;
+}
+
+/* Left-handed: confirm buttons move to the left. The rows are written right-aligned (Cancel, then confirm). */
+:root[data-hand='left'] .row.buttons {
+  flex-direction: row-reverse;
+}
+
+/* icon-only action buttons: the expenses toolbar and the scan row of the expense form */
+.tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3.2rem;
+  padding: 0;
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: none;
+}
+.tool.primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow);
+}
+.tool:disabled {
+  opacity: 0.45;
+}
+
+/* the field an error message is about */
+input.invalid,
+select.invalid {
+  border-color: var(--danger);
+}
+.error {
+  display: flex;
+  gap: 0.35rem;
+}

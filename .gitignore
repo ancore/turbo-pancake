@@ -1,0 +1,43 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.iml
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# release signing: keys and passwords never go into the repository
+*.jks
+*.keystore
+*.p12
+*.pfx
+# a key folder, should one ever be made inside the repository
+.keys/
+keys/
+android/keystore.properties
+# built releases and personal backups
+/release/
+
+# text recognition files, copied from npm packages by scripts/ocr-assets.mjs
+public/ocr/
+
+# local notes of the maker, not part of the repository
+doc/
