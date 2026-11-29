@@ -1,0 +1,105 @@
+name: Release APK
+
+# Builds the signed release APK on GitHub and attaches it to a GitHub release (tag v<version>).
+# Start it by hand: GitHub > Actions > Release APK > Run workflow, on the main branch.
+# It needs four repository secrets (Settings > Secrets and variables > Actions):
+#   KEYSTORE_BASE64    the signing key file, encoded with base64
+#   KEYSTORE_PASSWORD  the password of the key file
+#   KEY_ALIAS          the name of the key inside it
+#   KEY_PASSWORD       the password of the key
+# The key is written to a temporary file, used for the build and deleted again. It is never committed.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build, sign and publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # all tags, to check the release tag below
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Read the version and check the tag
+        run: |
+          version=$(node -p "require('./package.json').version")
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          if git rev-parse -q --verify "refs/tags/v$version" > /dev/null; then
+            [ "$(git rev-parse "v$version^{commit}")" = "$GITHUB_SHA" ] || {
+              echo "The tag v$version exists but points to another commit than this build." >&2
+              echo "Delete the tag, or raise the version in package.json and android/app/build.gradle." >&2
+              exit 1
+            }
+          fi
+          if gh release view "v$version" > /dev/null 2>&1; then
+            echo "A release v$version exists already." >&2
+            exit 1
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      # never ship a release that does not pass
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: npx cap sync android
+
+      - name: Put the signing key in place
+        run: |
+          [ -n "$KEYSTORE_BASE64" ] || { echo "The secret KEYSTORE_BASE64 is missing." >&2; exit 1; }
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          {
+            echo "storeFile=$RUNNER_TEMP/release.jks"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > android/keystore.properties
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew assembleRelease
+        working-directory: android
+
+      - name: Name the APK, check its signature, write the checksum
+        run: |
+          mkdir release
+          cp android/app/build/outputs/apk/release/app-release.apk "release/turbo-pancake-$VERSION.apk"
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$apksigner" verify --print-certs "release/turbo-pancake-$VERSION.apk"
+          # the checksum file names the APK without a folder, so "shasum -a 256 -c <file>.sha256" works next to it
+          (cd release && sha256sum "turbo-pancake-$VERSION.apk" | tee "turbo-pancake-$VERSION.apk.sha256")
+
+      - name: Remove the signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks" android/keystore.properties
+
+      - name: Publish the release
+        run: |
+          # the notes: this version's part of the changelog, and how to check the download
+          {
+            awk -v h="## $VERSION" '$0==h{f=1;next} /^## /{f=0} f' CHANGELOG.md
+            echo
+            echo "Check the download: put the \`.sha256\` file next to the APK and run \`shasum -a 256 -c turbo-pancake-$VERSION.apk.sha256\`."
+          } > release/notes.md
+          gh release create "v$VERSION" \
+            "release/turbo-pancake-$VERSION.apk" "release/turbo-pancake-$VERSION.apk.sha256" \
+            --title "Turbo Pancake $VERSION" --notes-file release/notes.md --target "$GITHUB_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}

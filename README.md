@@ -40,6 +40,10 @@ npm run android      # build, sync and open Android Studio
 Pictures for the launcher icon and the splash screens are drawn from `public/pancake.svg` by
 `npm run android:art` (needs `brew install librsvg`).
 
+## Release
+
+A signed release APK is built on GitHub: **Actions > Release APK > Run workflow** (on `main`). It runs the checks and tests, builds the app, signs it with your own key, and attaches `turbo-pancake-<version>.apk` and its `.sha256` file to a new release `v<version>`. The key comes from four repository secrets (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`) and is deleted after the build. To build on your own computer instead, use `npm run release:apk` with `android/keystore.properties`.
+
 ## Documentation
 
 - [`CHANGELOG.md`](CHANGELOG.md): what changed in each version.

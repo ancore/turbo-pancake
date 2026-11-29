@@ -152,3 +152,20 @@ describe('license headers', () => {
     for (const file of files) expect(read(file).slice(0, 300), file).toContain('SPDX-License-Identifier: GPL-3.0-or-later')
   })
 })
+
+describe('release workflow', () => {
+  const workflow = read('.github/workflows/release.yml')
+
+  it('takes the signing key only from repository secrets', () => {
+    for (const name of ['KEYSTORE_BASE64', 'KEYSTORE_PASSWORD', 'KEY_ALIAS', 'KEY_PASSWORD']) {
+      expect(workflow).toContain(`secrets.${name}`)
+    }
+    // no password or key written into the file itself
+    expect(workflow).not.toMatch(/(storePassword|keyPassword)=[^$\s"]/)
+  })
+
+  it('deletes the signing key again, also when the build fails', () => {
+    expect(workflow).toMatch(/if: always\(\)\s+run: rm -f/)
+  })
+})
+
