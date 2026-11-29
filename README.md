@@ -23,7 +23,12 @@ If Android's own device backup is switched on, Android may include the app's dat
 
 ## Install
 
-Turbo Pancake is not in an app store yet. Build it from source (see Develop below) and install it on your phone with Android Studio.
+1. Download `turbo-pancake-<version>.apk` and `turbo-pancake-<version>.apk.sha256` from the [latest release](https://github.com/ancore/turbo-pancake/releases/latest).
+2. To check that the file arrived unchanged, put the `.sha256` file next to the APK and run `shasum -a 256 -c turbo-pancake-<version>.apk.sha256` (Mac or Linux).
+3. On the phone (Android 7 or newer), allow installing apps from your browser or file manager when Android asks, then open the APK and install it.
+4. A later version installs over the old one, because every release is signed with the same key.
+
+You can also build the app yourself (see Develop below).
 
 ## Develop
 
