@@ -9,8 +9,8 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    // Google adds an encrypted block about the dependencies to every APK; F-Droid forbids it, and an open
-    // source app has no use for it.
+    // Google adds an encrypted block about the dependencies to every APK. An open source app has no use
+    // for it, and it would only be a blob nobody can read.
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false

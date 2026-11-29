@@ -69,7 +69,7 @@ describe('release hygiene', () => {
 })
 
 describe('free software only', () => {
-  // F-Droid and people who avoid Google need an app without Google Play Services, ML Kit or Firebase.
+  // People who avoid Google need an app without Google Play Services, ML Kit or Firebase.
   const google = /mlkit|ml-kit|play-services|firebase|com\.google\.android\.gms|com\.google\.gms|google-services/
 
   it('has no Google libraries in the app or its configuration', () => {

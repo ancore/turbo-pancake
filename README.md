@@ -23,7 +23,7 @@ If Android's own device backup is switched on, Android may include the app's dat
 
 ## Install
 
-Turbo Pancake is meant to be installed from [F-Droid](https://f-droid.org). F-Droid builds the app from this source code and signs it. The app is not listed there yet; until it is, build it yourself (see below).
+Turbo Pancake is not in an app store yet. Build it from source (see Develop below) and install it on your phone with Android Studio.
 
 ## Develop
 
