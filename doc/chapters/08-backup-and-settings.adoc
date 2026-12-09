@@ -1,0 +1,47 @@
+[#backup]
+= Backup and settings
+
+== Backup
+
+Open *Menu → Backup*.
+
+*Save a backup*:: Creates one file `turbo-pancake-backup-YYYY-MM-DD.json` with all groups, expenses, people and settings, then opens Android's share sheet so you can save it to Drive, send it to yourself or put it on a computer.
+*Restore a backup*:: Pick such a file. The app checks that it really is a Turbo Pancake backup, shows how many groups, expenses and people it holds, and asks before it replaces everything on the phone. This cannot be undone.
+
+The same two steps move your data to a new phone.
+
+[WARNING]
+====
+Restoring *replaces* the data on the phone.
+If in doubt, save a backup of the current state first.
+====
+
+If Android's own device backup is switched on, Android may include the app's data in your Google backup.
+That is Android's doing, not the app's.
+
+== Settings
+
+image::screen-settings.png[The Settings page,width=260,float=right]
+
+[cols="1,3",options="header"]
+|===
+|Setting |Choices
+
+|Language
+|German, French, Italian, Romansh, English. At first the phone's language is used. Swiss German maps to German.
+
+|Number and date format
+|*Swiss*: `CHF 1'234.50`, `27.11.2026`, in every language. *Language default*: each language uses its own conventions. Swiss is preselected when the phone's region is Switzerland.
+
+|Which hand holds the fork?
+|Left or right hand. Puts the + button and the confirm buttons on the side of your thumb.
+
+|Theme
+|Seven: Syrup & Butter, Blueberry Stack, Matcha Morning, Strawberry Cream, Chocolate Night, Alpine and Snowy Mountains.
+
+|Swipe between groups
+|On the Expenses tab, swipe left or right to change the group. Turn it off if it gets in the way.
+
+|Your name
+|How you appear to yourself. Empty means "you".
+|===

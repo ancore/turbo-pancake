@@ -1,0 +1,50 @@
+= What is Turbo Pancake?
+
+Imagine a weekend away with friends. One person pays for the train, another for dinner, a third for the taxi home.
+At the end nobody remembers who paid what, and the maths is annoying.
+{app} keeps the list for you and tells you, at the end, *who pays whom* with the fewest possible payments.
+
+== What it does
+
+[cols="1,3",options="header"]
+|===
+|Feature |In short
+
+|Groups
+|One group per trip, evening or flat. Each has its own people and its own currency (CHF by default). A group can be closed when it is settled, and archived later.
+
+|Expenses
+|Date, time, place, amount, who paid and how it is split.
+
+|Flexible splitting
+|Equally, by percent (drag the corners of a web), by exact amounts, plus fixed extras for one person.
+
+|Who owes whom
+|Shown for every group, as the shortest list of payments.
+
+|Fill in from a picture
+|Photo of a receipt or of a Swiss QR-bill, pasted text, or text shared from another app.
+
+|Sharing
+|A short summary, a text report or a styled web page.
+
+|Backup
+|Everything in one file you keep yourself.
+
+|Languages and looks
+|German, French, Italian, Romansh and English. Swiss number and date formats. Seven themes and a left-handed mode.
+|===
+
+image::screen-groups.png[The Groups tab with two groups,width=260,align=center]
+
+== Who it is for
+
+Friends who share costs and want a quick, fair and private way to settle up.
+The app is made in Switzerland, so Swiss habits are built in: Rappen, `CHF 1'234.50`, the Swiss QR-bill and four national languages.
+It works just as well with euros, dollars or pounds.
+
+== What it is not
+
+* It does not move money. It tells you who should pay whom; you pay with your bank or TWINT.
+* It does not sync between phones. One person keeps the list and shares reports. To move your data to another phone, use a <<backup,backup>>.
+* It is not available for iPhone.

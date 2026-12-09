@@ -1,0 +1,25 @@
+= Making a release
+
+A signed release APK is built on GitHub.
+
+. Open *Actions → Release APK → Run workflow* on the `main` branch.
+. The workflow runs the checks and the tests, builds the app, signs it with your key and attaches `turbo-pancake-<version>.apk` and its `.sha256` file to a new release `v<version>`.
+. The key comes from four repository secrets: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`. It is deleted after the build.
+
+To build on your own computer, copy `android/keystore.properties.example` to `android/keystore.properties`, fill it in and run:
+
+[source,bash]
+----
+npm run release:apk
+----
+
+[CAUTION]
+====
+Every release must be signed with the *same key*.
+Android refuses an update signed with another key, and then everybody would have to uninstall the app.
+If the key is lost, there can be no more updates.
+Keep it outside the repository and back it up in two places.
+====
+
+The full one-time setup (making the key, the secrets) is in `decisions/release.adoc`.
+Change the version in `package.json` and write what changed into `CHANGELOG.md` before each release.

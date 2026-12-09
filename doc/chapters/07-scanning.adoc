@@ -1,0 +1,45 @@
+[#scanning]
+= Filling in an expense from a picture or text
+
+Typing is boring. {app} can fill in the expense form for you.
+It always shows you the result to check, and you can correct anything before you save.
+
+== Three ways in
+
+[cols="1,1,3",options="header"]
+|===
+|Button |Source |What is read
+
+|Clipboard
+|Text you copied
+|Total, place, date and time from receipt text, or the data of a QR-bill.
+
+|Camera
+|A photo you take now
+|A Swiss QR-bill or a receipt.
+
+|Picture
+|A photo in your gallery
+|The same.
+|===
+
+You can also *share text* from another app to {app} (for example from a document scanner app).
+It opens a new expense on the Expenses tab.
+
+NOTE: Taking or picking a picture needs the Android app. Pasting text works everywhere.
+
+== What happens to a picture
+
+[#scan-flow]
+.From picture to form
+image::scan-sequence.svg[Sequence diagram of reading a picture,align=center]
+
+. The app first looks for a *Swiss QR-bill*. This is exact and quick: amount, currency and creditor come straight from the code (read with jsQR).
+. If there is none, the picture is turned grey with more contrast, which helps with thermal paper, and the text is read with *Tesseract*, free OCR software that runs on the phone.
+. The text is searched for a *total* line ("Total", "Summe", "à payer", "da pagare", "amount due", and so on in the languages of Switzerland and English). Lines about VAT, change, tips or discounts are skipped.
+. All other amounts on the receipt are offered as *choices*, largest first, in case the total was not found.
+. Place, date and time are filled in when found.
+
+The picture is *not stored* and *not uploaded*. The OCR engine and its language data are inside the app, so nothing is downloaded either.
+
+TIP: For a receipt, put it on a flat dark surface in good light and fill the frame. A crumpled receipt often yields the right total but a wrong place.

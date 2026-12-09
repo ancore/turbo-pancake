@@ -1,0 +1,51 @@
+[#splitting]
+= Splitting an expense
+
+Every expense is split with one of three modes. Pick it under *How to split*.
+
+== Equally
+
+The default. The amount is divided by the number of participants.
+If it does not divide exactly, the extra cents are handed out one by one, so the sum is always right: CHF 10.00 between three people gives 3.34, 3.33 and 3.33.
+
+== By percent
+
+image::screen-split-percent.png[The percent web,width=260,float=right]
+
+Each person gets a corner of a *web*. *Drag the corners* to change the shares. They move in 5% steps and always add up to 100%.
+Under the web you see every person's percentage.
+
+* *Distribute equally* resets all shares to equal parts.
+* *Exact numbers* opens text fields where you can type any percentage, for example `33.33`.
+
+Percentages are stored with two decimals (basis points: 10 000 = 100%).
+
+== Exact amounts
+
+image::screen-split-exact.png[Exact amounts,width=260,float=left]
+
+Type what each person owes. The line *Remaining* shows what is still to hand out; the expense can only be saved when it reaches CHF 0.00.
+*Fill equally* spreads the remainder.
+
+== Fixed extras
+
+Sometimes one person had something extra: a second dessert, a bottle of wine.
+Enter it as a *fixed amount* for that person.
+It is charged to them first, and the rest of the bill is split between the participants in the chosen mode.
+
+[#split-formula]
+.How an expense is turned into shares
+[source,text]
+----
+rest      = amount − sum(fixed amounts)
+base      = split(rest, participants, mode)      (equal or percent)
+share(p)  = base(p) + fixed(p)
+----
+
+In *exact* mode there is no base: the typed amounts are the shares.
+
+== A default for the whole group
+
+A group has a *default split*, set when you create or edit the group.
+New expenses start with it. This is useful for a couple that always pays 60/40, for example.
+Any expense can still choose another mode, and it is then marked *Custom*.

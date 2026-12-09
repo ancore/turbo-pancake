@@ -1,0 +1,80 @@
+= Developing
+
+== Requirements
+
+* Node 24
+* For the Android app: Android Studio with its JDK 21 and the Android 16 (API 36) SDK.
+
+== Commands
+
+[source,bash]
+----
+npm install          # once
+npm run dev          # the web app in the browser
+npm test             # unit tests
+npm run check        # type check (svelte-check and tsc)
+npm run build        # production build into dist/
+npm run android      # build, sync and open Android Studio
+npm run run:android  # build, sync and run on a device
+----
+
+Camera, sharing and files need the Android app. In the browser, pasting text and everything else works, and backups are downloaded as files.
+
+== Project layout
+
+[source,text]
+----
+src/                 app code (App.svelte, main.ts)
+  lib/               screens, logic, tests, translations
+public/              pancake.svg and other static files, OCR assets
+android/             Capacitor Android project
+assets/              sources for the icon and the splash screens
+scripts/             android-art.sh, ocr-assets.mjs, release-apk.sh
+fastlane/metadata/   store texts and screenshots
+decisions/           decisions, open questions, release how-to
+doc/                 this manual
+----
+
+== Tests
+
+Tests live next to the code (`split.test.ts`, `balances.test.ts`, `receipt.test.ts`, ...).
+Run them with `npm test`.
+The money and split code is the heart of the app, so a change there should come with a test.
+
+== Translations
+
+All texts are in `src/lib/i18n.svelte.ts`: one table per language with the same keys.
+A missing key is a type error, so `npm run check` finds it.
+Romansh uses Swiss number formats in Swiss mode.
+
+== Icons and splash screens
+
+They are drawn from `public/pancake.svg`:
+
+[source,bash]
+----
+brew install librsvg      # once
+npm run android:art
+----
+
+[#build-docs]
+== Building this documentation
+
+The text needs only https://asciidoctor.org[Asciidoctor]:
+
+[source,bash]
+----
+asciidoctor doc/index.adoc                 # HTML
+asciidoctor-pdf doc/index.adoc             # PDF
+----
+
+The diagrams are PlantUML.
+The sources are in `doc/diagrams/` and the rendered SVG files in `doc/images/` are committed, so the commands above work without PlantUML.
+To render them again after a change:
+
+[source,bash]
+----
+brew install plantuml
+cd doc
+plantuml -tsvg -o ../images diagrams/*.puml
+----

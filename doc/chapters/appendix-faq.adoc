@@ -1,0 +1,22 @@
+= Frequently asked questions
+
+Can two people use the same group on two phones?::
+Not live. One person keeps the group and shares reports. You can also hand over a <<backup,backup>>, but changes made on two phones do not merge.
+
+Somebody paid for me in cash. How do I record it?::
+Add an expense where the payer is the person who paid out, and the participants are only those it was for.
+
+How do I record that Ben paid Anna back?::
+Add an expense of the amount, paid by Ben, with Anna as the only participant and the split set to equal. It cancels the debt.
+
+The receipt scan picked the wrong amount.::
+Tap one of the other amounts offered, or type the right one. Fixing it takes a few seconds.
+
+Why is a person's picture gone in an archived group?::
+Archiving keeps names only, so that the people can be deleted from the app later.
+
+I reinstalled the app and lost everything.::
+Data lives in the app. Uninstalling removes it, unless Android's device backup restores it. Make backups from time to time.
+
+Which currencies are supported?::
+CHF, EUR, USD and GBP. A group has one currency.

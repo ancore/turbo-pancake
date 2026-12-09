@@ -1,0 +1,62 @@
+= Architecture
+
+{app} is a *web app wrapped as an Android app*.
+
+[cols="1,3",options="header"]
+|===
+|Topic |Choice
+
+|Language
+|TypeScript
+|UI
+|Svelte 5 on Vite. Plain Svelte, not SvelteKit, so that the static build stays simple.
+|Android
+|https://capacitorjs.com[Capacitor]. App ID `ch.cordsen.turbopancake`.
+|Storage
+|Capacitor Preferences: one JSON document under the key `turbo-pancake.v1`.
+|Money
+|Whole cents as integers. Never floats.
+|Tests
+|Vitest.
+|===
+
+== Building blocks
+
+[#architecture]
+.The building blocks
+image::architecture.svg[Component diagram,align=center]
+
+The code in `src/lib` is deliberately split in two kinds of files:
+
+*Screens* (`*.svelte`)::
+Groups, Expenses, People, Settings, Backup, About and the dialogs. They show state and call the store.
+
+*Plain TypeScript modules*::
+All the rules: splitting (`split.ts`, `money.ts`), balances (`balances.ts`), reading receipts (`receipt.ts`, `prefill.ts`, `qr.ts`), text for summaries and reports (`summary.ts`, `report.ts`, `sentences.ts`), backup and validation (`data.ts`), translations (`i18n.svelte.ts`).
+They do not touch the screen or the phone, so they have unit tests (`*.test.ts`) that run in a second.
+
+The few files that talk to the phone are `scan.ts` (camera, clipboard, OCR), `share.ts` (share sheet, files) and `incoming.svelte.ts` (text shared into the app). `nav.ts` handles the Android back button and the "unsaved changes" guard.
+
+== Data model
+
+[#data-model]
+.The data model
+image::data-model.svg[Class diagram,align=center]
+
+Notes:
+
+* `OWNER_ID` (`'me'`) stands for the owner. It may be a member of a group, or left out.
+* A split is a mode plus percentages in basis points.
+* `fixed` holds extras by person in cents. In exact mode it holds the whole split.
+* Archived groups keep a `people` map with the names, so the friends themselves can be deleted.
+* The whole state, together with the language, format, theme and hand, is called `Persisted`. It is what the store saves and what a backup contains.
+
+== Loading and saving
+
+. At start the store reads the JSON, passes it through `normalizeData` (fills in what older versions did not have) and checks it with `isValidData`.
+. Every change updates the in-memory state and saves the whole document.
+. A backup wraps the document: `{ app: "turbo-pancake", format: 1, exportedAt, data }`. `parseBackup` refuses anything else.
+
+== Why these choices
+
+The reasons for each decision, and the open questions and ideas, are in `decisions/decisions.adoc`.

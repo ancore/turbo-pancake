@@ -1,0 +1,74 @@
+= Turbo Pancake
+Andreas Cordsen
+:doctype: book
+:toc: left
+:toclevels: 2
+:sectnums:
+:sectanchors:
+:icons: font
+:imagesdir: images
+:source-highlighter: highlight.js
+:experimental:
+:app: Turbo Pancake
+:revnumber: 1.0.0
+:revdate: 2026-12-09
+:description: User and developer documentation for Turbo Pancake, an Android app that splits shared expenses between friends.
+
+image::pancake.svg[Turbo Pancake logo,120,align=center]
+
+[.lead]
+_Split the bill, one slice at a time._
+
+{app} splits shared expenses between friends: lunches, taxis, tickets, anything.
+Everything stays on your phone. There is no account, no server and no tracking.
+
+This manual has two parts.
+Part one is for people who use the app.
+Part two is for people who want to understand, build or change it.
+
+[NOTE]
+====
+The pictures show the app in English with the "Blueberry Stack" theme.
+Your phone may look different, because the app follows your language and your chosen theme.
+====
+
+[preface]
+== About this document
+
+* Written in AsciiDoc. The main file is `index.adoc`; every chapter is a file in `chapters/` that is included below.
+* Diagrams are written in PlantUML. Their sources are in `diagrams/`, and the rendered images are in `images/`. See <<build-docs>> to render them again.
+* The screenshots are the ones used for the store listing (`fastlane/metadata/android/*/images`).
+
+= Using the app
+
+include::chapters/01-introduction.adoc[leveloffset=+1]
+
+include::chapters/02-getting-started.adoc[leveloffset=+1]
+
+include::chapters/03-groups-and-people.adoc[leveloffset=+1]
+
+include::chapters/04-expenses.adoc[leveloffset=+1]
+
+include::chapters/05-splitting.adoc[leveloffset=+1]
+
+include::chapters/06-balances-and-sharing.adoc[leveloffset=+1]
+
+include::chapters/07-scanning.adoc[leveloffset=+1]
+
+include::chapters/08-backup-and-settings.adoc[leveloffset=+1]
+
+include::chapters/09-privacy.adoc[leveloffset=+1]
+
+= Inside the app
+
+include::chapters/10-architecture.adoc[leveloffset=+1]
+
+include::chapters/11-development.adoc[leveloffset=+1]
+
+include::chapters/12-release.adoc[leveloffset=+1]
+
+[appendix]
+include::chapters/appendix-faq.adoc[leveloffset=+1]
+
+[appendix]
+include::chapters/appendix-license.adoc[leveloffset=+1]

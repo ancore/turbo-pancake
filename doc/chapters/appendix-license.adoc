@@ -1,0 +1,9 @@
+= License
+
+{app} is free software under the https://www.gnu.org/licenses/gpl-3.0.html[GNU General Public License, version 3 or later].
+You may use, study, change and share it, and share your changes under the same license.
+
+Copyright (C) 2026 Andreas Cordsen.
+The pictures (the pancake and the icons) are covered by the same license.
+
+The libraries inside the app have their own free licenses, listed in `THIRD-PARTY.md`.

@@ -1,0 +1,58 @@
+= Who owes whom, and sharing
+
+== How the balance is calculated
+
+For every expense, the payer is credited with the full amount and each participant is debited their share.
+Adding up all expenses gives each person a *net position*:
+
+* positive: the person is owed money,
+* negative: the person owes money.
+
+All net positions of a group add up to zero.
+
+== The fewest payments
+
+The app then pairs debtors and creditors, starting with the largest debt and the largest credit, until everything is even.
+Nobody pays more than once to the same person, and nobody both pays and receives.
+
+.Anna paid more than her share; Ben and Cleo paid less.
+image::settle-example.svg[Ben pays Anna 20 and Cleo pays Anna 10,align=center]
+
+The result is written as sentences in the language you use, in the correct grammar for German, French, Italian, Romansh and English:
+"Ben owes Anna CHF 20.00".
+On the group card you see the largest payment and a badge such as *+2* for the others.
+When nothing is open the card says: _Nothing on the plate, nothing to settle._
+
+== Summaries
+
+[cols="1,3",options="header"]
+|===
+|Group state |Summary is called
+
+|Open
+|Intermediate summary: where things stand now.
+
+|Closed or archived
+|Final summary: who pays whom to be even.
+|===
+
+== Sharing a group
+
+Tap the *share* icon on a group's page and choose what to send:
+
+[cols="1,3",options="header"]
+|===
+|Option |Content
+
+|Short summary
+|Only who owes whom, as text. Good for a chat message.
+
+|Report as text
+|All expenses and shares, then who owes whom. Good for chat and e-mail.
+
+|Report as a page
+|The same, as a styled HTML file that you read in a browser or print. It ends with who pays whom.
+|===
+
+The app hands the text or file to Android's share sheet, so you choose how to send it: mail, Signal, Drive, anything installed.
+The app itself sends nothing anywhere.

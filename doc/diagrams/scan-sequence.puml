@@ -1,0 +1,35 @@
+@startuml
+!theme plain
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam ArrowColor #9c4a1a
+skinparam sequence {
+  ParticipantBackgroundColor #fff6e5
+  ParticipantBorderColor #e8a33d
+  LifeLineBorderColor #9c4a1a
+}
+title Filling in an expense from a picture
+
+actor You
+participant "Expense form" as Form
+participant "scan.ts" as Scan
+participant jsQR
+participant "Tesseract (OCR)" as OCR
+participant "prefill / receipt" as Pre
+
+You -> Scan : camera or gallery button
+Scan -> You : take or pick a picture
+You --> Scan : picture
+Scan -> jsQR : look for a QR code\n(2800, 1600, 1100 px)
+alt Swiss QR-bill found
+  jsQR --> Scan : QR text
+  Scan -> Pre : prefillFromQrText
+else no QR-bill
+  Scan -> OCR : read text\n(grey, more contrast)
+  OCR --> Scan : text
+  Scan -> Pre : prefillFromReceiptText
+end
+Pre --> Form : amount, place, date, time,\nother amounts as choices
+Form --> You : check, correct, save
+note over Scan, OCR : Everything runs on the phone.\nThe picture is not stored or uploaded.
+@enduml
